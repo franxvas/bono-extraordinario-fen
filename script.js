@@ -3,7 +3,7 @@ const WAIT_MS = 10 * 60 * 1000;
 let turnstileToken = "";
 let currentDni = "";
 let dateType = "birth";
-const turnstileSiteKey = "0x4AAAAAAG_UUxVOz1XbJB9p";
+const turnstileSiteKey = "3x00000000000000000000FF";
 
 function renderTurnstile() {
   const container = document.getElementById("turnstile");
