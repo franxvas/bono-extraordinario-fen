@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Consulta si tienes asignado el Bono Extraordinario FEN</title>
+  <link rel="preload" href="assets/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <div class="header-inner">
+        <a href="#" class="logo-link" aria-label="Bono Extraordinario FEN, ir al inicio">
+          <img src="assets/logo-reference.png" alt="Bono Extraordinario FEN" width="220" height="112">
+        </a>
+        <nav aria-label="Navegación principal">
+          <a href="#">Modalidades de pago</a>
+          <a href="#">Preguntas frecuentes</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="contenido">
+      <div class="hero">
+        <div class="hero-photo" aria-hidden="true">
+          <img src="assets/consulta-bono-portada.webp" alt="" width="1698" height="926">
+        </div>
+        <div class="hero-content">
+          <section class="lookup-card" aria-labelledby="lookup-title">
+            <h1 id="lookup-title">Consulta si tienes asignado el Bono Extraordinario FEN</h1>
+            <p class="intro">Ingresa tu número de DNI y la información que se te solicita.<br>Los campos con asterisco (*) son obligatorios.</p>
+            <form id="lookup-form" novalidate>
+              <label for="dni">Número de DNI *</label>
+              <span class="hint">8 dígitos, sin espacios.</span>
+              <input id="dni" name="dni" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="Ingresa tu DNI">
+              <div id="dni-error" class="field-error" role="alert"></div>
+
+              <div id="turnstile" class="cf-turnstile" data-sitekey="0x4AAAAAAG_UUxVOz1XbJB9p"></div>
+              <div id="fallback-captcha" class="fallback-captcha" hidden>
+                <label><input id="fallback-check" type="checkbox"> Soy una persona, no un robot.</label>
+              </div>
+              <div id="captcha-error" class="field-error" role="alert"></div>
+
+              <button id="consult-button" type="submit">Consultar</button>
+            </form>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <div class="footer-inner">
+        <div class="footer-text">
+          <p>Para más información, comunícate con la Línea 1813.</p>
+          <span>Tus datos personales se tratan conforme a la Ley N.º 29733</span>
+        </div>
+        <div class="footer-logos">
+          <img src="assets/gob-logo.webp" alt="Gobierno del Perú" width="520" height="159">
+          <img src="assets/logo-hoz.webp" alt="Perú Responde" width="993" height="410">
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <dialog id="validation-dialog" class="dialog">
+    <button class="dialog-close" type="button" data-close="validation-dialog" aria-label="Cerrar">×</button>
+    <h2>Estamos validando tus datos</h2>
+    <div class="red-line"></div>
+    <p id="validation-message">Vuelve a consultar a partir de las <strong id="retry-time"></strong> (hora de Lima).</p>
+    <p class="muted">La primera consulta de un DNI nuevo requiere una validación de aproximadamente 10 minutos.</p>
+  </dialog>
+
+  <dialog id="date-dialog" class="dialog date-dialog">
+    <button class="dialog-close" type="button" data-close="date-dialog" aria-label="Cerrar">×</button>
+    <h2>Solo falta un dato</h2>
+    <div class="red-line"></div>
+    <div class="dni-row"><span>DNI</span><strong id="date-dni"></strong><button id="change-dni" type="button">Cambiar</button></div>
+    <div class="date-tabs" role="tablist">
+      <button type="button" class="active" data-date-type="birth" role="tab">Fecha de nacimiento</button>
+      <button type="button" data-date-type="issue" role="tab">Fecha de emisión DNI</button>
+    </div>
+    <form id="date-form" novalidate>
+      <label id="date-label" for="date-value">Fecha de nacimiento *</label>
+      <span id="date-help" class="hint">Escribe solo números; las barras se agregan solas. Ejemplo: 15/03/2019.</span>
+      <input id="date-value" inputmode="numeric" maxlength="10" placeholder="DD/MM/AAAA" autocomplete="off">
+      <div id="date-error" class="field-error" role="alert"></div>
+      <button type="submit">Verificar</button>
+    </form>
+  </dialog>
+
+  <dialog id="result-dialog" class="dialog result-dialog">
+    <button class="dialog-close" type="button" data-close="result-dialog" aria-label="Cerrar">×</button>
+    <h2>Resultado de la consulta</h2>
+    <div class="red-line"></div>
+    <div class="result-title"><span class="check">✓</span><strong>¡Tienes asignado el Bono Extraordinario FEN!</strong></div>
+    <div class="result-note">En los próximos días podrás conocer en esta misma plataforma la modalidad y la fecha de pago del Bono Extraordinario FEN.</div>
+    <p class="muted" id="result-date"></p>
+    <button id="another-dni" type="button" class="outline-button">Consultar otro DNI</button>
+  </dialog>
+
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+  <script src="script.js"></script>
+</body>
+</html>

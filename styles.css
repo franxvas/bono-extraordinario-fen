@@ -1,0 +1,92 @@
+@font-face {
+  font-family: Montserrat;
+  src: url("assets/montserrat-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --brand: #ad1f25;
+  --brand-dark: #8f181d;
+  --ink: #1f2937;
+  --body: #374151;
+  --muted: #6b7280;
+  --surface: #f1f4f6;
+  --line: #d8dce1;
+}
+
+* { box-sizing: border-box; }
+html { font-family: Montserrat, Arial, sans-serif; color: var(--ink); }
+body { margin: 0; background: var(--surface); }
+button, input { font: inherit; }
+.page { min-height: 100vh; display: flex; flex-direction: column; }
+.header { border-bottom: 4px solid var(--brand); background: #fff; }
+.header-inner { max-width: 850px; margin: auto; padding: 7px 16px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.logo-link img { display: block; width: auto; height: 50px; }
+nav { display: flex; gap: 4px; }
+nav a { min-height: 44px; display: inline-flex; align-items: center; padding: 0 12px; color: var(--brand); font-size: 15px; font-weight: 600; text-decoration: none; border-radius: 6px; }
+nav a:hover { background: #f6e8e9; }
+
+main { flex: 1; }
+.hero { position: relative; min-height: 486px; overflow: hidden; background: #d7e4eb; }
+.hero-photo { position: absolute; inset: 0; }
+.hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 72% center; }
+.hero-photo::after { content: ""; position: absolute; inset: 0; background: rgba(228,238,243,.18); }
+.hero-content { position: relative; z-index: 2; max-width: 850px; margin: auto; padding: 38px 16px 64px; }
+.lookup-card { max-width: 410px; background: rgba(255,255,255,.96); border-radius: 12px; padding: 26px 26px 28px; box-shadow: 0 8px 30px rgba(31,41,55,.10); }
+h1 { margin: 0 0 20px; font-size: 30px; line-height: 1.16; letter-spacing: -.01em; }
+h1::after { content: ""; display: block; width: 64px; height: 5px; margin-top: 16px; border-radius: 3px; background: var(--brand); }
+.intro { margin: 0 0 20px; color: #4b5563; font-size: 14px; line-height: 1.45; }
+label { display: block; margin-top: 10px; color: #1f2937; font-size: 15px; font-weight: 700; }
+.hint { display: block; margin: 7px 0 9px; color: #6b7280; font-size: 12px; }
+input { width: 100%; min-height: 42px; padding: 9px 12px; border: 1px solid #cbd1d8; border-radius: 7px; background: #fff; color: #1f2937; font-size: 15px; }
+input:focus { outline: 2px solid #c35458; outline-offset: 1px; border-color: #c35458; }
+.field-error { min-height: 22px; padding-top: 5px; color: #ad1f25; font-size: 14px; font-weight: 600; }
+.cf-turnstile { margin: 10px 0 14px; min-height: 65px; }
+.fallback-captcha { margin: 10px 0 14px; padding: 14px; border: 1px solid #cbd1d8; border-radius: 8px; background: #f8fafc; }
+.fallback-captcha label { margin: 0; display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; }
+.fallback-captcha input { width: 20px; min-height: 20px; }
+#consult-button, #date-form button { width: 100%; min-height: 42px; border: 0; border-radius: 7px; background: var(--brand); color: #fff; font-size: 15px; font-weight: 700; cursor: pointer; }
+#consult-button:hover, #date-form button:hover { background: var(--brand-dark); }
+
+footer { border-top: 1px solid var(--line); background: #fff; padding: 16px; }
+.footer-inner { max-width: 850px; margin: auto; display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+.footer-text p { margin: 0 0 5px; color: var(--brand); font-size: 17px; font-weight: 600; }
+.footer-text span { color: var(--muted); font-size: 13px; }
+.footer-logos { display: flex; align-items: center; gap: 24px; }
+.footer-logos img:first-child { height: 52px; width: auto; }
+.footer-logos img:last-child { height: 60px; width: 220px; object-fit: cover; }
+
+.dialog { width: calc(100% - 32px); max-width: 620px; border: 0; border-radius: 18px; padding: 30px; color: var(--ink); box-shadow: 0 24px 60px rgba(0,0,0,.28); }
+.dialog::backdrop { background: rgba(15,23,42,.58); backdrop-filter: blur(2px); }
+.dialog h2 { margin: 0 0 14px; font-size: 31px; line-height: 1.2; }
+.dialog-close { position: absolute; top: 15px; right: 18px; border: 0; background: transparent; color: #6b7280; font-size: 34px; cursor: pointer; }
+.red-line { width: 64px; height: 5px; margin-bottom: 24px; border-radius: 3px; background: var(--brand); }
+.dialog p { color: var(--body); font-size: 17px; line-height: 1.55; }
+.dialog .muted { color: var(--muted); }
+.dni-row { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; margin-bottom: 18px; padding: 12px 14px; border: 1px solid #d8dce1; border-radius: 8px; background: #f8fafc; }
+.dni-row span { color: #6b7280; }
+.dni-row strong { font-size: 21px; letter-spacing: .04em; }
+.dni-row button { border: 0; background: transparent; color: var(--brand); font-weight: 600; text-decoration: underline; cursor: pointer; }
+.date-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 18px; }
+.date-tabs button { min-height: 44px; border: 1px solid #d8dce1; border-radius: 8px; background: #fff; color: #4b5563; font-weight: 600; cursor: pointer; }
+.date-tabs button.active { border-color: var(--brand); background: #f8eaeb; color: var(--brand); }
+.date-dialog label { margin-top: 0; font-size: 19px; }
+.date-dialog input { font-size: 18px; }
+.result-title { display: flex; align-items: center; gap: 14px; margin: 8px 0 22px; font-size: 23px; line-height: 1.35; }
+.check { display: inline-flex; width: 48px; height: 48px; flex: 0 0 auto; align-items: center; justify-content: center; border-radius: 50%; background: #153b3a; color: #fff; font-size: 29px; }
+.result-note { padding: 18px 20px; border-left: 5px solid var(--brand); border-radius: 8px; background: #f1f4f6; color: #374151; font-size: 18px; line-height: 1.5; }
+.outline-button { width: 100%; min-height: 52px; margin-top: 22px; border: 2px solid var(--brand); border-radius: 8px; background: #fff; color: var(--brand); font-size: 17px; font-weight: 700; cursor: pointer; }
+
+@media (max-width: 860px) {
+  .header-inner { flex-wrap: wrap; justify-content: center; }
+  .logo-link img { height: 44px; }
+  nav { width: 100%; justify-content: center; }
+  .hero { min-height: 590px; }
+  .hero-photo img { object-position: 68% center; }
+  .hero-content { padding: 24px 12px 40px; }
+  .lookup-card { margin: auto; padding: 22px 18px; }
+  .footer-inner { flex-direction: column; align-items: flex-start; }
+  .footer-logos { width: 100%; justify-content: center; }
+}
