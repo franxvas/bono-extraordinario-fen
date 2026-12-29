@@ -3,11 +3,7 @@ const WAIT_MS = 10 * 60 * 1000;
 let turnstileToken = "";
 let currentDni = "";
 let dateType = "birth";
-const isLocal = location.hostname === "localhost" || location.hostname === "127.0.0.1";
-const isFreeGitHubHost = location.hostname.endsWith(".github.io");
-const turnstileSiteKey = isLocal || isFreeGitHubHost
-  ? "3x00000000000000000000FF"
-  : "0x4AAAAAAG_UUxVOz1XbJB9p";
+const turnstileSiteKey = "0x4AAAAAAG_UUxVOz1XbJB9p";
 
 function renderTurnstile() {
   const container = document.getElementById("turnstile");
@@ -62,8 +58,8 @@ window.onTurnstileSuccess = token => {
 };
 
 window.onTurnstileError = () => {
-  document.getElementById("turnstile").hidden = true;
-  document.getElementById("fallback-captcha").hidden = false;
+  document.getElementById("captcha-error").textContent =
+    "No se pudo cargar la verificación de seguridad.";
 };
 
 document.getElementById("lookup-form").addEventListener("submit", event => {
@@ -79,8 +75,7 @@ document.getElementById("lookup-form").addEventListener("submit", event => {
     return;
   }
 
-  const fallbackChecked = document.getElementById("fallback-check").checked;
-  if (!turnstileToken && !fallbackChecked) {
+  if (!turnstileToken) {
     captchaError.textContent = "Completa la verificación de seguridad.";
     return;
   }
@@ -90,14 +85,12 @@ document.getElementById("lookup-form").addEventListener("submit", event => {
   const now = Date.now();
   if (!record) {
     saveRecord(dni, { firstSubmittedAt: now, verifiedAt: null });
-    document.getElementById("retry-time").textContent = formatLimaTime(now + WAIT_MS);
-    showDialog("validation-dialog");
+    showValidation(now + WAIT_MS);
     return;
   }
 
   if (!record.verifiedAt && now - record.firstSubmittedAt < WAIT_MS) {
-    document.getElementById("retry-time").textContent = formatLimaTime(record.firstSubmittedAt + WAIT_MS);
-    showDialog("validation-dialog");
+    showValidation(record.firstSubmittedAt + WAIT_MS);
     return;
   }
 
@@ -160,6 +153,25 @@ function showResult(dni) {
   showDialog("result-dialog");
 }
 
+function showValidation(retryTimestamp) {
+  document.getElementById("retry-time").textContent = formatLimaTime(retryTimestamp);
+  document.getElementById("validation-message").hidden = false;
+  const button = document.getElementById("consult-button");
+  let seconds = 3;
+  button.disabled = true;
+  button.textContent = `Reintentar en ${seconds} segundos...`;
+  const interval = setInterval(() => {
+    seconds -= 1;
+    if (seconds > 0) {
+      button.textContent = `Reintentar en ${seconds} segundos...`;
+      return;
+    }
+    clearInterval(interval);
+    button.disabled = false;
+    button.textContent = "Consultar";
+  }, 1000);
+}
+
 document.querySelectorAll("[data-close]").forEach(button => {
   button.addEventListener("click", () => closeDialog(button.dataset.close));
 });
@@ -175,9 +187,3 @@ document.getElementById("another-dni").addEventListener("click", () => {
   document.getElementById("dni").focus();
 });
 
-setTimeout(() => {
-  if (!document.getElementById("turnstile").hasChildNodes()) {
-    document.getElementById("turnstile").hidden = true;
-    document.getElementById("fallback-captcha").hidden = false;
-  }
-}, 5000);

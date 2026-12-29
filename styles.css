@@ -44,9 +44,6 @@ input { width: 100%; min-height: 42px; padding: 9px 12px; border: 1px solid #cbd
 input:focus { outline: 2px solid #c35458; outline-offset: 1px; border-color: #c35458; }
 .field-error { min-height: 22px; padding-top: 5px; color: #ad1f25; font-size: 14px; font-weight: 600; }
 .cf-turnstile { margin: 10px 0 14px; min-height: 65px; }
-.fallback-captcha { margin: 10px 0 14px; padding: 14px; border: 1px solid #cbd1d8; border-radius: 8px; background: #f8fafc; }
-.fallback-captcha label { margin: 0; display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; }
-.fallback-captcha input { width: 20px; min-height: 20px; }
 #consult-button, #date-form button { width: 100%; min-height: 42px; border: 0; border-radius: 7px; background: var(--brand); color: #fff; font-size: 15px; font-weight: 700; cursor: pointer; }
 #consult-button:hover, #date-form button:hover { background: var(--brand-dark); }
 
@@ -74,6 +71,8 @@ footer { border-top: 1px solid var(--line); background: #fff; padding: 16px; }
 .date-tabs button.active { border-color: var(--brand); background: #f8eaeb; color: var(--brand); }
 .date-dialog label { margin-top: 0; font-size: 19px; }
 .date-dialog input { font-size: 18px; }
+.date-help-link { display: inline-block; margin: 8px 0 18px; color: var(--brand); font-size: 15px; font-weight: 600; }
+.validation-message { margin-top: 14px; padding: 12px 0; color: #ad1f25; font-size: 13px; font-weight: 600; line-height: 1.35; }
 .result-title { display: flex; align-items: center; gap: 14px; margin: 8px 0 22px; font-size: 23px; line-height: 1.35; }
 .check { display: inline-flex; width: 48px; height: 48px; flex: 0 0 auto; align-items: center; justify-content: center; border-radius: 50%; background: #153b3a; color: #fff; font-size: 29px; }
 .result-note { padding: 18px 20px; border-left: 5px solid var(--brand); border-radius: 8px; background: #f1f4f6; color: #374151; font-size: 18px; line-height: 1.5; }
